@@ -1,0 +1,163 @@
+{
+  "theme": "dark_modern_warm",
+  "archetype": "ORGANIC & PERFORMANCE HYBRID",
+  "typography": {
+    "font_family_import": "@import \"@fontsource-variable/plus-jakarta-sans\";",
+    "font_heading_import": "@import \"@fontsource-variable/outfit\";",
+    "font_sans": "'Plus Jakarta Sans Variable', sans-serif",
+    "font_heading": "'Outfit Variable', sans-serif",
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "rules": {
+      "headings": "font-heading font-extrabold tracking-tight leading-tight text-slate-100",
+      "body": "font-sans font-normal leading-relaxed text-slate-300",
+      "labels": "uppercase font-semibold tracking-wider text-xs text-emerald-400"
+    }
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B1118",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#34D399",
+          "error": "#F87171",
+          "success": "#10B981",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "card_panel",
+        "kind": "solid",
+        "bg": "#131C27",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "accent_highlight": "#059669"
+        }
+      },
+      {
+        "name": "hero_banner",
+        "kind": "image",
+        "contrast_against": "#080D12",
+        "guarantee": "scrim: linear-gradient(180deg, rgba(11,17,24,0.85) 0%, rgba(11,17,24,0.95) 100%)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#CBD5E1",
+        "roles": {
+          "cta": "#10B981"
+        }
+      },
+      {
+        "name": "glass_header",
+        "kind": "glass",
+        "contrast_against": "#0B1118",
+        "guarantee": "backdrop-blur-xl bg-[#0B1118]/85 border-b border-emerald-500/15",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "badge_fresh",
+        "kind": "solid",
+        "bg": "#064E3B",
+        "on_bg": "#6EE7B7",
+        "on_bg_muted": "#A7F3D0"
+      },
+      {
+        "name": "badge_urgent",
+        "kind": "solid",
+        "bg": "#7F1D1D",
+        "on_bg": "#FECACA",
+        "on_bg_muted": "#FCA5A5"
+      },
+      {
+        "name": "badge_warning",
+        "kind": "solid",
+        "bg": "#78350F",
+        "on_bg": "#FDE68A",
+        "on_bg_muted": "#FCD34D"
+      }
+    ],
+    "accent": "#10B981",
+    "on_accent": "#022C22",
+    "secondary_accent": "#F59E0B",
+    "on_secondary_accent": "#451A03"
+  },
+  "entry_surfaces": {
+    "/": "Hero split with interactive 3D floating food asset card left, live donation counters + map preview right",
+    "/login": "Branded split auth: emerald trust badges + AI stats summary on left panel, crisp dark login card on right",
+    "/register": "Step-by-step role selector (Hotel / NGO & Ashram / Volunteer) with intuitive capability cards on left, clean form on right",
+    "/donations": "Filterable real-time grid of surplus food with countdown timers, safety badges, and toggleable Leaflet map view",
+    "/hotel/dashboard": "High-impact donor command center: AI meal-estimator scanner, expiry countdown alert list, donation logger",
+    "/ngo/dashboard": "Nearby donation radar, instant one-tap claim workflow, ashram/shelter meal dispatch tracker",
+    "/volunteer/dashboard": "Real-time pickup route planner with Leaflet map, distance sorting (km), digital delivery verification",
+    "/admin/dashboard": "System-wide metrics: total meals saved, active donors/NGOs, safety adherence logs, user role governance"
+  },
+  "image_urls": [
+    {
+      "category": "hero_banquet",
+      "url": "https://images.unsplash.com/photo-1555244162-803834f70033?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwyfHxmcmVzaCUyMGZvb2QlMjBkb25hdGlvbiUyMGhvdGVsJTIwYmFucXVldCUyMGJ1ZmZldHxlbnwwfHx8fDE3OTY0Njc0NjN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Premium hotel banquet & buffet surplus prepared food ready for hygienic rescue"
+    },
+    {
+      "category": "volunteer_distribution",
+      "url": "https://images.unsplash.com/photo-1593113616828-6f22bca04804?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHw0fHx2b2x1bnRlZXJzJTIwZm9vZCUyMHJlc2N1ZSUyMGRpc3RyaWJ1dGlvbiUyMGNoYXJpdHl8ZW58MHx8fHwxNzk2NDY3NDYzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dedicated volunteers packing and sorting surplus meals with hygienic gloves"
+    },
+    {
+      "category": "community_shelter_serving",
+      "url": "https://images.unsplash.com/photo-1777427676365-d84b81691767?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBraXRjaGVuJTIwc2hlbHRlciUyMG1lYWxzJTIwaHVuZ3J5fGVufDB8fHx8MTc5NjQ2NzQ2M3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Nutritious warm meal serving at an NGO ashram dining hall"
+    },
+    {
+      "category": "fresh_food_bowls",
+      "url": "https://images.unsplash.com/photo-1662982693758-f69fcb81e7d2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMGZvb2QlMjBkb25hdGlvbiUyMGhvdGVsJTIwYmFucXVldCUyMGJ1ZmZldHxlbnwwfHx8fDE3OTY0Njc0NjN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Freshly cooked gourmet surplus meals in clean containers ready for instant pickup"
+    }
+  ],
+  "three_d_and_visual_enhancers": {
+    "technique": "3D Perspective tilt cards + Depth layering + Glowing perimeter borders + Canvas interactive nodes",
+    "css_effects": [
+      "perspective-[1000px] hover:rotate-x-2 hover:rotate-y-2 transition-transform duration-300",
+      "bg-radial-gradient from-emerald-500/10 via-transparent to-transparent",
+      "border border-emerald-500/20 shadow-[0_0_25px_rgba(16,185,129,0.1)]"
+    ],
+    "interactive_map": "Leaflet map integration (`leaflet` + `react-leaflet`) with custom dark tile styling and pulsing neon donation pins",
+    "ai_features_ui": [
+      "AI Meal-Count & Portions Estimator (calculates exact people served from kg/trays input)",
+      "AI Food-Safety & Preservation Assistant (computes safe transit window based on cooked time, temperature, and food type)",
+      "Smart Matchmaker (suggests closest verified NGOs/Ashrams based on capacity & dietary preference)"
+    ]
+  },
+  "motion": {
+    "library": "motion/react (framer-motion)",
+    "patterns": {
+      "entrance": "fade-in up staggered by 0.08s for lists and stat cards",
+      "countdown_pulse": "gentle glow pulse for food items expiring under 2 hours",
+      "button_press": "scale-98 active state with high-contrast emerald glow"
+    }
+  },
+  "accessibility": {
+    "contrast_standard": "WCAG AA (minimum 4.5:1 text contrast)",
+    "data_testid_convention": "kebab-case role-based (e.g., data-testid='food-post-submit-btn', data-testid='donation-card-claim-btn')",
+    "reduced_motion": "supports prefers-reduced-motion media query with fallback static transitions"
+  },
+  "instructions_to_main_agent": [
+    "Install leaflet & @types/leaflet if interactive maps are rendered (`yarn add leaflet @types/leaflet react-leaflet`).",
+    "Ensure dark mode is applied cleanly in `frontend/src/index.css` using Plus Jakarta Sans & Outfit fonts.",
+    "Implement comprehensive data-testid attributes on every interactive button, input, claim trigger, and modal.",
+    "Support all 4 user roles seamlessly: Hotel/Donor, NGO/Ashram, Volunteer, and Admin, with pre-seeded test accounts and smooth session storage.",
+    "Include real-time countdown clocks on donation cards (Fresh: > 4h green, Urgent: 1-4h amber, Critical: < 1h red with alert tone).",
+    "Integrate the 3 AI tools (Portion Estimator, Safety Tips Advisor, Donor-NGO Smart Matcher) with realistic responsive simulation and fast backend inference fallback."
+  ]
+}
