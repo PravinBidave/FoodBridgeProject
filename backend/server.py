@@ -1,19 +1,22 @@
+
 import asyncio
-from contextlib import asynccontextmanager, suppress
-from fastapi import FastAPI, APIRouter
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
 import os
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List
 import uuid
+
+from pathlib import Path
 from datetime import datetime
+from contextlib import asynccontextmanager, suppress
+from typing import List
 
+from dotenv import load_dotenv
+from fastapi import FastAPI, APIRouter
+from pydantic import BaseModel, Field
+from starlette.middleware.cors import CORSMiddleware
 
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
+# Load environment variables
+ROOT_DIR = Path(__file__).resolve().parent
+load_dotenv(ROOT_DIR / ".env")
 
 # MongoDB connection
 from lib.db import client, db, ensure_indexes

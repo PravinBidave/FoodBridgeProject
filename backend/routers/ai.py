@@ -4,9 +4,9 @@ LLM is unavailable — the UI must never dead-end on an inference failure."""
 
 import json
 import os
-import secrets
-
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+# import secrets
+from openai import AsyncOpenAI
+# from emergentintegrations.llm.chat import LlmChat, UserMessage
 from fastapi import APIRouter, Depends
 
 from lib.db import db
@@ -36,29 +36,60 @@ SYSTEM = (
 MODEL = ("openai", "gpt-5.2")
 
 
-def _chat() -> LlmChat:
-    return (
-        LlmChat(
-            api_key=os.environ.get("EMERGENT_LLM_KEY", ""),
-            session_id=f"fb-{secrets.token_hex(6)}",
-            system_message=SYSTEM,
-        )
-        .with_model(MODEL[0], MODEL[1])
-    )
+# def _chat() -> LlmChat:
+#     return (
+#         LlmChat(
+#             api_key=os.environ.get("EMERGENT_LLM_KEY", ""),
+#             session_id=f"fb-{secrets.token_hex(6)}",
+#             system_message=SYSTEM,
+#         )
+#         .with_model(MODEL[0], MODEL[1])
+#     )
 
 
 async def _ask(prompt: str) -> dict | None:
-    if not os.environ.get("EMERGENT_LLM_KEY"):
+    api_key = os.environ.get("OPENAI_API_KEY")
+
+    if not api_key:
         return None
+
     try:
-        raw = await _chat().send_message(UserMessage(text=prompt))
-        raw = raw.strip()
+        async with AsyncOpenAI(
+            api_key=api_key,
+            timeout=20.0
+        ) as client:
+
+            response = await client.responses.create(
+                model=os.environ.get("OPENAI_MODEL", "gpt-5.2"),
+                instructions=SYSTEM,
+                input=prompt
+            )
+
+        raw = response.output_text.strip()
+
         if raw.startswith("```"):
             raw = raw.strip("`").removeprefix("json").strip()
+
         data = json.loads(raw)
+
         return data if isinstance(data, dict) else None
-    except Exception:
-        return None  # fall back to the heuristic below
+
+    except Exception as e:
+        print(f"AI unavailable, using fallback: {e}")
+        return None
+
+# async def _ask(prompt: str) -> dict | None:
+#     if not os.environ.get("EMERGENT_LLM_KEY"):
+#         return None
+#     try:
+#         raw = await _chat().send_message(UserMessage(text=prompt))
+#         raw = raw.strip()
+#         if raw.startswith("```"):
+#             raw = raw.strip("`").removeprefix("json").strip()
+#         data = json.loads(raw)
+#         return data if isinstance(data, dict) else None
+#     except Exception:
+#         return None  # fall back to the heuristic below
 
 
 @router.post("/ai/estimate-portions", response_model=PortionOut)
